@@ -8,6 +8,7 @@ I'm still looking for recommendations on a Windows JSON Editor []()
 docker run -d -p 9080:9080 -p 9443:9443 --name idmu flatballflyer/idmu:4.0.0.Beta2
 ```
 ## Step4: Get the Intro Templates and Open with JSON Editor
+Review the templates and view output below.
 ```
 curl localhost:9080/idmu/Group/intro -o intro.json
 ```
@@ -18,22 +19,27 @@ curl localhost:9080/idmu/Config -o config.json
 ```
 ## Step6: Merge the Templates to see the output
 ### Replace Example
+Uses a replace directive to replace tags from the request parameters
 ```
 curl localhost:9080/idmu/Merge/intro.replace.html?NAME=Mike
 ```
 ### Insert Example
+Inserts a sub-template for each value of the "list" parameter
 ```
 curl 'localhost:9080/idmu/Merge/intro.insert.html?list=one&list=two&list=three'
 ```
 ### Parse Example
+Parses the JSON object from the request payload and add replace values from that object
 ```
 curl -X GET -d '{"name":"Mike","home":"Asheville"}' localhost:9080/idmu/Merge/intro.parse.html
 ```
 ### Enrich Example
+Get a list of Template Groups using the idmu/Group api and show the list.
 ```
 curl localhost:9080/idmu/Merge/intro.enrich.html
 ```
 ### Save Example
+Get the intro templates using the idmu/Group API and parse each template into it's on JSON in a tar archive.
 ```
 curl localhost:9080/idmu/Merge/intro.save.html?idmuArchiveName=test
 curl -O localhost:9080/idmu/Archive/test.tar
