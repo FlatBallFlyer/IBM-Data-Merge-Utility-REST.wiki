@@ -5,7 +5,7 @@ I'm still looking for recommendations on a Windows JSON Editor []()
 
 ## Step3: Run the IDMU Docker Container
 ```
-docker run -d -p 9080:9080 -p 9443:9443 --name idmu flatballflyer/idmu:4.0.0.Beta1
+docker run -d -p 9080:9080 -p 9443:9443 --name idmu flatballflyer/idmu:4.0.0.Beta2
 ```
 ## Step4: Get the Intro Templates and Open with JSON Editor
 ```
