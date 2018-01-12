@@ -8,16 +8,16 @@ I'm still looking for recommendations on a Windows JSON Editor []()
 docker run -d -p 9080:9080 -p 9443:9443 --name idmu flatballflyer/idmu:4.0.0.Beta2
 ```
 ## Step4: Get the Intro Templates and Open with JSON Editor
-Review the templates and view output below.
+You can review the templates as you work through the examples below.
 ```
 curl localhost:9080/idmu/Group/intro -o intro.json
 ```
 ## Step5: Get Template Options and Open with JSON Editor
-This JSON will contain valid values for the "if" options of Directives
+This JSON will contain valid values for the "if" options of Directives.
 ```
 curl localhost:9080/idmu/Config -o config.json
 ```
-## Step6: Merge the Templates to see the output
+## Step6: Merge the Templates and review output
 ### Replace Example
 Uses a replace directive to replace tags from the request parameters
 ```
