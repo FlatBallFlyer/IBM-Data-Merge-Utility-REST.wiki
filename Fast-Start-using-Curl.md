@@ -1,6 +1,6 @@
 ## Step1: Install Docker [Instructions Here](https://www.docker.com/community-edition#/download)
 ## Step2: Get a Json Template Editor 
-You can use what ever editor you like, for Mac I like [Power JSON Editor](https://tickplant.com) 
+Until we have a Web-UI for viewing and editing templates you will need to use a desktop JSON editor.You can use what ever editor you like, for Mac I like [Power JSON Editor](https://tickplant.com) 
 I'm still looking for recommendations on a Windows JSON Editor []()
 
 ## Step3: Run the IDMU Docker Container
