@@ -41,5 +41,5 @@ curl localhost:9080/idmu/Merge/intro.enrich.html
 ### Save Example
 Get the intro templates using the idmu/Group API and parse each template into it's on JSON in a tar archive.
 ```
-curl -o archive.tar localhost:9080/idmu/Merge/intro.save.html?idmuArchiveName=test
+curl -o archive.tar localhost:9080/idmu/Merge/intro.save.html
 ```
