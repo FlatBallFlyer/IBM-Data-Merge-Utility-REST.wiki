@@ -19,7 +19,7 @@ curl localhost:9080/idmu/Config -o config.json
 ```
 ## Step6: Merge the Templates and review output
 ### Replace Example
-[Uses a replace directive to replace tags from the request parameters](localhost:9080/idmu/Merge/intro.replace.html?NAME=Mike)
+Uses a replace directive to replace tags from the request parameters [merge](localhost:9080/idmu/Merge/intro.replace.html?NAME=Mike)
 
 ### Insert Example
 [Inserts a sub-template for each value of the "list" parameter](localhost:9080/idmu/Merge/intro.insert.html?list=one&list=two&list=three)
