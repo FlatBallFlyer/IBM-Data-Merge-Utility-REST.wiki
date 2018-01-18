@@ -23,6 +23,8 @@ curl localhost:9080/idmu/Config -o config.json
 ```
 curl localhost:9080/idmu/Merge/intro.replace.html?NAME=Mike
 ```
+or [click here](http://localhost:9080/idmu/Merge/intro.replace.html?NAME=Mike)
+
 The template intro.replace.html has this content:
 ```
 <html>
@@ -41,6 +43,8 @@ and a [Replace directive](https://flatballflyer.github.io/IBM-Data-Merge-Utility
 ```
 curl 'localhost:9080/idmu/Merge/intro.insert.html?list=one&list=two&list=three'
 ```
+or [click here](http://localhost:9080/idmu/Merge/intro.insert.html?list=one&list=two&list=three)
+
 The template intro.insert.html has this content:
 ```
 <html>
@@ -85,6 +89,8 @@ and a [Parse Directive](https://flatballflyer.github.io/IBM-Data-Merge-Utility/U
 ```
 curl localhost:9080/idmu/Merge/intro.enrich.html
 ```
+or [click here](http://localhost:9080/idmu/Merge/intro.enrich.html)
+
 The intro.enrich.html template has this content
 ```
 <html>
@@ -105,6 +111,9 @@ and an [Enrich Directive](https://flatballflyer.github.io/IBM-Data-Merge-Utility
 ```
 curl -o archive.tar localhost:9080/idmu/Merge/intro.save.html
 ```
+
+or [click here](http://localhost:9080/idmu/Merge/intro.save.html)
+
 The intro.save.html template has this content
 ```
 <html>
