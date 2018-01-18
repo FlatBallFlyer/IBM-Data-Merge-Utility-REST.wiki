@@ -20,27 +20,109 @@ curl localhost:9080/idmu/Config -o config.json
 ```
 ## Step6: Merge the Templates and review output
 ### Replace Example
-Uses a replace directive to replace tags from the request parameters
 ```
 curl localhost:9080/idmu/Merge/intro.replace.html?NAME=Mike
 ```
+The template intro.replace.html has this content:
+```
+<html>
+	<head>
+	</head>
+	<body>
+		<h1>IDMU Introduction</h1>
+		<p>A Simple Template with a Replace Directive</p>
+		<p>Hello {NAME}</p>
+	</body>
+</html>
+```
+and a [Replace directive](https://flatballflyer.github.io/IBM-Data-Merge-Utility/USERS_GUIDE#replace) to replace tags from idmuParameters 
+
 ### Insert Example
-Inserts a sub-template for each value of the "list" parameter
 ```
 curl 'localhost:9080/idmu/Merge/intro.insert.html?list=one&list=two&list=three'
 ```
+The template intro.insert.html has this content:
+```
+<html>
+	<head>
+	</head>
+	<body>
+		<h1>IDMU Introduction</h1>
+		<p>A Simple Template with a Insert Directive</p>
+		<p>The List</p>
+		<ul>{bookmark="batch" group="intro" template="twoSub"}
+		</ul>
+	</body>
+</html>
+```
+and a [Insert Directive](https://flatballflyer.github.io/IBM-Data-Merge-Utility/USERS_GUIDE#insert) that inserts from the idmuParameters-list data. 
+The Sub-Template intro.twoSub. has this Content:
+```
+
+			<li>{idmuContext}</li>
+```
+and a [Replace Directive](https://flatballflyer.github.io/IBM-Data-Merge-Utility/USERS_GUIDE#replace) that replaces from the idmuContext value.
+
 ### Parse Example
-Parses the JSON object from the request payload and add replace values from that object
 ```
 curl -X GET -d '{"name":"Mike","home":"Asheville"}' localhost:9080/idmu/Merge/intro.parse.html
 ```
+The template intro.parse.html has this content:
+```
+<html>
+	<head>
+	</head>
+	<body>
+		<h1>IDMU Introduction</h1>
+		<p>A Simple Template with a Parse and Replace Directive</p>
+		<p>Hello {name} from {home}</p>
+	</body>
+</html>
+```
+and a [Parse Directive](https://flatballflyer.github.io/IBM-Data-Merge-Utility/USERS_GUIDE#parse) that parses idmuPayload, and a [Replace Directive](https://flatballflyer.github.io/IBM-Data-Merge-Utility/USERS_GUIDE#replace) that uses that parsed data
+
 ### Enrich Example
-Get a list of Template Groups using the idmu/Group api and show the list.
 ```
 curl localhost:9080/idmu/Merge/intro.enrich.html
 ```
+The intro.enrich.html template has this content
+```
+<html>
+	<head>
+	</head>
+	<body>
+		<h1>IDMU Introduction</h1>
+		<p>A Simple Template with a Enrich Directive</p>
+		<p>The List</p>
+		<ul>{bookmark="batch" group="intro" template="twoSub"}
+		</ul>
+	</body>
+</html>
+```
+and an [Enrich Directive](https://flatballflyer.github.io/IBM-Data-Merge-Utility/USERS_GUIDE#enrich) that uses the [Rest Provider](https://flatballflyer.github.io/IBM-Data-Merge-Utility/USERS_GUIDE#default-providers) to get a List of Template Groups using localhost:9080/idmu/Group followed by an [Insert Directive](https://flatballflyer.github.io/IBM-Data-Merge-Utility/USERS_GUIDE#enrich) that inserts the same sub-template from the Insert example above.
+
 ### Save Example
-Get the intro templates using the idmu/Group API and parse each template into it's on JSON in a tar archive.
 ```
 curl -o archive.tar localhost:9080/idmu/Merge/intro.save.html
 ```
+The intro.save.html template has this content
+```
+<html>
+	<head>
+	</head>
+	<body>
+		<h1>IDMU Introduction</h1>
+		<p>A Simple Template that creates an Archive</p>
+		<p>The List</p>
+		<ul>{bookmark="save" group="intro" template="save"}
+		</ul>
+	</body>
+</html>
+```
+with an [Enrich Directive](https://flatballflyer.github.io/IBM-Data-Merge-Utility/USERS_GUIDE#enrich) that gets a list of templates using the idmu/Group api, and an [Insert Directive](https://flatballflyer.github.io/IBM-Data-Merge-Utility/USERS_GUIDE#enrich) that inserts the intro.save. sub-template for each template in the list. The intro.save. template has this content:
+```
+{idmuContext}
+```
+with a [Replace Directive](https://flatballflyer.github.io/IBM-Data-Merge-Utility/USERS_GUIDE#replace) that adds the context as a JSON string, and a [Save Directive](https://flatballflyer.github.io/IBM-Data-Merge-Utility/USERS_GUIDE#save) that writes the output to the output Archive. 
+
+You will notice that the returned value doesn't have any list members. This is because the [Save Directive](https://flatballflyer.github.io/IBM-Data-Merge-Utility/USERS_GUIDE#save) specifies that after writing the contents to the archive the template should be cleared.
