@@ -12,6 +12,8 @@ You can review the templates as you work through the examples below.
 ```
 curl localhost:9080/idmu/Group/intro -o intro.json
 ```
+or [click here](http://localhost:9080/idmu/Group/intro) to download the file.
+
 ## Step5: Get Template Options and Open with JSON Editor
 This JSON will contain valid values for the "if" options of Directives. For a more detailed explanation
 of the options, see the [Directives section of the User Guide](https://flatballflyer.github.io/IBM-Data-Merge-Utility/USERS_GUIDE#directives)
