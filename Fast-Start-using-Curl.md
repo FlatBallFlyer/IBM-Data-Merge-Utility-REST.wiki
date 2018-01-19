@@ -20,6 +20,8 @@ of the options, see the [Directives section of the User Guide](https://flatballf
 ```
 curl localhost:9080/idmu/Config -o config.json
 ```
+or [click here](http://localhost:9080/idmu/Config) to download the file.
+
 ## Step6: Merge the Templates and review output
 The intro templates are all simple HTML templates that demonstrate each of the 5 directive types. You can use the curl command line tool to see the output, or click the link to see the output rendered in your browser. You might want to right-click and "Open in new Tab" so that you don't loose your place.
 
