@@ -135,5 +135,3 @@ with an [Enrich Directive](https://flatballflyer.github.io/IBM-Data-Merge-Utilit
 {idmuContext}
 ```
 with a [Replace Directive](https://flatballflyer.github.io/IBM-Data-Merge-Utility/USERS_GUIDE#replace) that adds the context as a JSON string, and a [Save Directive](https://flatballflyer.github.io/IBM-Data-Merge-Utility/USERS_GUIDE#save) that writes the output to the output Archive. 
-
-You will notice that the returned value doesn't have any list members. This is because the [Save Directive](https://flatballflyer.github.io/IBM-Data-Merge-Utility/USERS_GUIDE#save) specifies that after writing the contents to the archive the template should be cleared.
