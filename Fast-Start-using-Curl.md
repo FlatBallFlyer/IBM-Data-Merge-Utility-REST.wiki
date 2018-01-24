@@ -142,3 +142,16 @@ with an [Enrich Directive](https://flatballflyer.github.io/IBM-Data-Merge-Utilit
 {idmuContext}
 ```
 with a [Replace Directive](https://flatballflyer.github.io/IBM-Data-Merge-Utility/USERS_GUIDE#replace) that adds the context as a JSON string, and a [Save Directive](https://flatballflyer.github.io/IBM-Data-Merge-Utility/USERS_GUIDE#save) that writes the output to the output Archive. 
+
+---
+
+### Fun With Word
+For a fun example, we will use the intro.word. template, which simply has this content:
+```
+{idmuPayload parseFirst}
+```
+and a replace directive from idmuPayload and another from idmuParameters. Now to use this template, first create a word document with replace tags like {first} and {last} in the document. You can use whatever tags you like, but you should make sure they are not misspelled words, or formatted in any way. The best way to do this is to select the tags and choose "Edit-Clear-All Formats" from the word menu. Now save that document as a Word 2013 XML Format document and run this command. NOTE: This curl command provides parameters for the {first} and {last} tags, if you used different tags, make sure you pass a value for them in the curl parameters. 
+```
+curl -X GET -d @./inputDoc.xml 'localhost:9080/idmu/Merge/intro.word.?first=Mike&last=Storey' -o output.doc
+```
+Now when you open the output.doc with Word you should have the merged Word document.
