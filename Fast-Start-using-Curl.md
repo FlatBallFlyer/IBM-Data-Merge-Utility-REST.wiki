@@ -29,11 +29,6 @@ or [click here](http://localhost:9080/idmu/Config) to download the file.
 The intro templates are all simple HTML templates that demonstrate each of the 5 directive types. You can use the curl command line tool to see the output, or click the link to see the output rendered in your browser. You might want to right-click and "Open in new Tab" so that you don't loose your place.
 
 ### Replace Example
-```
-curl localhost:9080/idmu/Merge/intro.replace.html?NAME=Mike
-```
-or [click here](http://localhost:9080/idmu/Merge/intro.replace.html?NAME=Mike)
-
 The template intro.replace.html has this content:
 ```
 <html>
@@ -46,14 +41,13 @@ The template intro.replace.html has this content:
 	</body>
 </html>
 ```
-and a [Replace directive](https://flatballflyer.github.io/IBM-Data-Merge-Utility/USERS_GUIDE#replace) to replace tags from idmuParameters 
+and a [Replace directive](https://flatballflyer.github.io/IBM-Data-Merge-Utility/USERS_GUIDE#replace) to replace tags from idmuParameters. To merge this template use this command:
+```
+curl localhost:9080/idmu/Merge/intro.replace.html?NAME=Mike
+```
+or [click here](http://localhost:9080/idmu/Merge/intro.replace.html?NAME=Mike)
 
 ### Insert Example
-```
-curl 'localhost:9080/idmu/Merge/intro.insert.html?list=one&list=two&list=three'
-```
-or [click here](http://localhost:9080/idmu/Merge/intro.insert.html?list=one&list=two&list=three)
-
 The template intro.insert.html has this content:
 ```
 <html>
@@ -74,12 +68,14 @@ The Sub-Template intro.twoSub. has this Content:
 
 			<li>{idmuContext}</li>
 ```
-and a [Replace Directive](https://flatballflyer.github.io/IBM-Data-Merge-Utility/USERS_GUIDE#replace) that replaces from the idmuContext value.
+and a [Replace Directive](https://flatballflyer.github.io/IBM-Data-Merge-Utility/USERS_GUIDE#replace) that replaces from the idmuContext value. To merge this template use this command:
+```
+curl 'localhost:9080/idmu/Merge/intro.insert.html?list=one&list=two&list=three'
+```
+or [click here](http://localhost:9080/idmu/Merge/intro.insert.html?list=one&list=two&list=three)
+
 
 ### Parse Example
-```
-curl -X GET -d '{"name":"Mike","home":"Asheville"}' localhost:9080/idmu/Merge/intro.parse.html
-```
 The template intro.parse.html has this content:
 ```
 <html>
@@ -92,14 +88,12 @@ The template intro.parse.html has this content:
 	</body>
 </html>
 ```
-and a [Parse Directive](https://flatballflyer.github.io/IBM-Data-Merge-Utility/USERS_GUIDE#parse) that parses idmuPayload, and a [Replace Directive](https://flatballflyer.github.io/IBM-Data-Merge-Utility/USERS_GUIDE#replace) that uses that parsed data
+and a [Parse Directive](https://flatballflyer.github.io/IBM-Data-Merge-Utility/USERS_GUIDE#parse) that parses idmuPayload, and a [Replace Directive](https://flatballflyer.github.io/IBM-Data-Merge-Utility/USERS_GUIDE#replace) that uses that parsed data. To merge this template use this command:
+```
+curl -X GET -d '{"name":"Mike","home":"Asheville"}' localhost:9080/idmu/Merge/intro.parse.html
+```
 
 ### Enrich Example
-```
-curl localhost:9080/idmu/Merge/intro.enrich.html
-```
-or [click here](http://localhost:9080/idmu/Merge/intro.enrich.html)
-
 The intro.enrich.html template has this content
 ```
 <html>
@@ -114,15 +108,13 @@ The intro.enrich.html template has this content
 	</body>
 </html>
 ```
-and an [Enrich Directive](https://flatballflyer.github.io/IBM-Data-Merge-Utility/USERS_GUIDE#enrich) that uses the [Rest Provider](https://flatballflyer.github.io/IBM-Data-Merge-Utility/USERS_GUIDE#default-providers) to get a List of Template Groups using localhost:9080/idmu/Group followed by an [Insert Directive](https://flatballflyer.github.io/IBM-Data-Merge-Utility/USERS_GUIDE#enrich) that inserts the same sub-template from the Insert example above.
+and an [Enrich Directive](https://flatballflyer.github.io/IBM-Data-Merge-Utility/USERS_GUIDE#enrich) that uses the [Rest Provider](https://flatballflyer.github.io/IBM-Data-Merge-Utility/USERS_GUIDE#default-providers) to get a List of Template Groups using localhost:9080/idmu/Group followed by an [Insert Directive](https://flatballflyer.github.io/IBM-Data-Merge-Utility/USERS_GUIDE#enrich) that inserts the same sub-template from the Insert example above. To merge this template, use this command:
+```
+curl localhost:9080/idmu/Merge/intro.enrich.html
+```
+or [click here](http://localhost:9080/idmu/Merge/intro.enrich.html)
 
 ### Save Example
-```
-curl -o archive.tar localhost:9080/idmu/Merge/intro.save.html
-```
-
-or [click here](http://localhost:9080/idmu/Merge/intro.save.html)
-
 The intro.save.html template has this content
 ```
 <html>
@@ -141,7 +133,14 @@ with an [Enrich Directive](https://flatballflyer.github.io/IBM-Data-Merge-Utilit
 ```
 {idmuContext}
 ```
-with a [Replace Directive](https://flatballflyer.github.io/IBM-Data-Merge-Utility/USERS_GUIDE#replace) that adds the context as a JSON string, and a [Save Directive](https://flatballflyer.github.io/IBM-Data-Merge-Utility/USERS_GUIDE#save) that writes the output to the output Archive. 
+with a [Replace Directive](https://flatballflyer.github.io/IBM-Data-Merge-Utility/USERS_GUIDE#replace) that adds the context as a JSON string, and a [Save Directive](https://flatballflyer.github.io/IBM-Data-Merge-Utility/USERS_GUIDE#save) that writes the output to the output Archive. To merge this template and get the archive output run this command:
+
+```
+curl -o archive.tar localhost:9080/idmu/Merge/intro.save.html
+```
+
+or [click here](http://localhost:9080/idmu/Merge/intro.save.html)
+
 
 ---
 
